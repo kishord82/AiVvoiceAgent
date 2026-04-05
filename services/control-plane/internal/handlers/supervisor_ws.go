@@ -3,10 +3,11 @@ package handlers
 import (
 	"net/http"
 	"sync"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gorilla/websocket"
-	"github.com/jackc/pgxpool"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/vaya-voice/vaya/control-plane/internal/middleware"
 )
 
@@ -135,8 +136,9 @@ func (c *Connection) readPump() {
 		c.ws.Close()
 	}()
 
-	c.ws.SetReadDeadline(c.ws.UnderlyingConn().SetReadDeadline)
+	c.ws.SetReadDeadline(time.Now().Add(60 * time.Second))
 	c.ws.SetPongHandler(func(string) error {
+		c.ws.SetReadDeadline(time.Now().Add(60 * time.Second))
 		return nil
 	})
 

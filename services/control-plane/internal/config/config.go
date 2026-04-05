@@ -75,30 +75,30 @@ func load() *Config {
 	viper.AutomaticEnv()
 
 	// Server defaults
-	viper.SetDefault("SERVER_PORT", 8200)
+	viper.SetDefault("SERVER_PORT", 8202)
 	viper.SetDefault("SERVER_ENVIRONMENT", "development")
 	viper.SetDefault("SERVER_LOG_LEVEL", "info")
 	viper.SetDefault("SERVER_SHUTDOWN_TIMEOUT", 30)
 
 	// Database defaults
-	viper.SetDefault("DB_HOST", "postgres")
+	viper.SetDefault("DB_HOST", "localhost")
 	viper.SetDefault("DB_PORT", 5432)
 	viper.SetDefault("DB_USER", "vaya")
-	viper.SetDefault("DB_PASSWORD", "vaya_dev_pass")
+	viper.SetDefault("DB_PASSWORD", "vaya_dev_2026")
 	viper.SetDefault("DB_NAME", "vaya")
 	viper.SetDefault("DB_SSLMODE", "disable")
 	viper.SetDefault("DB_MAX_CONNS", 25)
 	viper.SetDefault("DB_MIN_CONNS", 5)
 
 	// Redis defaults
-	viper.SetDefault("REDIS_HOST", "redis")
+	viper.SetDefault("REDIS_HOST", "localhost")
 	viper.SetDefault("REDIS_PORT", 6379)
 	viper.SetDefault("REDIS_PASSWORD", "")
 	viper.SetDefault("REDIS_DB", 0)
 	viper.SetDefault("REDIS_TTL", 3600)
 
 	// Auth defaults
-	viper.SetDefault("KEYCLOAK_URL", "http://keycloak:8080")
+	viper.SetDefault("KEYCLOAK_URL", "http://localhost:8080")
 	viper.SetDefault("AUTH_CLIENT_ID", "vaya-control-plane")
 	viper.SetDefault("AUTH_CLIENT_SECRET", "change-me")
 	viper.SetDefault("JWT_SECRET", "change-me-in-production")

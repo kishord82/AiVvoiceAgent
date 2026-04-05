@@ -31,7 +31,7 @@ Built on Pipecat (Pipecat-based streaming voice pipeline) with multi-cloud Voice
 | Service | Port | Protocol |
 |---------|------|----------|
 | Voice Pipeline | 8100 | WebSocket (audio streaming) |
-| Control Plane API | 8200 | HTTP + WebSocket |
+| Control Plane API | 8202 | HTTP + WebSocket |
 | Dashboard | 3000 | HTTP |
 | PostgreSQL | 5432 | TCP |
 | Redis | 6379 | TCP |
@@ -232,7 +232,7 @@ services/dashboard/src/
 ## API Contracts
 
 All API calls use axios client with auth header injection.
-Base URL: `$NEXT_PUBLIC_API_BASE_URL` (default: http://localhost:8200/api/v1)
+Base URL: `$NEXT_PUBLIC_API_BASE_URL` (default: http://localhost:8202/api/v1)
 
 Endpoints follow REST pattern:
 - `GET /tenants` — list tenants
@@ -241,7 +241,7 @@ Endpoints follow REST pattern:
 - `POST /tenants/{id}/sessions/{sessionId}/supervisor/takeover` — take over
 
 WebSocket endpoints:
-- `ws://localhost:8200/ws/supervisor/{tenantId}/{supervisorId}` — live call feed
+- `ws://localhost:8202/ws/supervisor/{tenantId}/{supervisorId}` — live call feed
 
 ## Coding Standards
 
@@ -258,7 +258,7 @@ WebSocket endpoints:
 ```bash
 # .env.local (never commit)
 NEXT_PUBLIC_API_BASE_URL=http://localhost:8200/api/v1
-NEXT_PUBLIC_WEBSOCKET_BASE_URL=ws://localhost:8200
+NEXT_PUBLIC_WEBSOCKET_BASE_URL=ws://localhost:8202
 NEXT_PUBLIC_GA_ID=                    # Google Analytics (optional)
 ```
 

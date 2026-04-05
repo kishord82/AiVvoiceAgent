@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/jackc/pgxpool"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/vaya-voice/vaya/control-plane/internal/db"
 	"github.com/vaya-voice/vaya/control-plane/internal/middleware"
 	"github.com/vaya-voice/vaya/control-plane/internal/models"

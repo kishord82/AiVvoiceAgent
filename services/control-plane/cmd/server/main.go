@@ -13,7 +13,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
-	"github.com/jackc/pgxpool"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/vaya-voice/vaya/control-plane/internal/auth"
 	"github.com/vaya-voice/vaya/control-plane/internal/config"
 	"github.com/vaya-voice/vaya/control-plane/internal/db"

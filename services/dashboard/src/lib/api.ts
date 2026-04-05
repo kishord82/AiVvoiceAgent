@@ -11,7 +11,7 @@ import type {
   FeatureFlag,
 } from '@/types';
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8200/api/v1';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8202/api/v1';
 
 const client: AxiosInstance = axios.create({
   baseURL: API_BASE_URL,

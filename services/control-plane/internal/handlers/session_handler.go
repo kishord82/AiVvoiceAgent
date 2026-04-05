@@ -5,7 +5,7 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	"github.com/jackc/pgxpool"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/vaya-voice/vaya/control-plane/internal/db"
 	"github.com/vaya-voice/vaya/control-plane/internal/middleware"
 	"github.com/vaya-voice/vaya/control-plane/internal/models"
@@ -194,7 +194,7 @@ func (h *SessionHandler) GetTranscript(c *gin.Context) {
 
 // AddSupervisorAction adds a supervisor action to a session
 func (h *SessionHandler) AddSupervisorAction(c *gin.Context) {
-	tenantID, userID := middleware.GetTenantID(c)
+	tenantID, _ := middleware.GetTenantID(c)
 	sessionID := c.Param("sid")
 
 	var req struct {

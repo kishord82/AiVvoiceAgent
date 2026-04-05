@@ -7,7 +7,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"github.com/jackc/pgxpool"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/vaya-voice/vaya/control-plane/internal/cache"
 	"github.com/vaya-voice/vaya/control-plane/internal/db"
 	"github.com/vaya-voice/vaya/control-plane/internal/middleware"
@@ -91,7 +92,7 @@ func (h *KnowledgeHandler) CreateKnowledge(c *gin.Context) {
 		confidence = 0.8
 	}
 
-	err := db.WithTransaction(c.Request.Context(), h.pool, func(tx interface{}) error {
+	err := db.WithTransaction(c.Request.Context(), h.pool, func(tx pgx.Tx) error {
 		_, err := h.pool.Exec(
 			c.Request.Context(),
 			`INSERT INTO knowledge_entries (id, tenant_id, category, intent, question, answer, confidence, created_at, updated_at)

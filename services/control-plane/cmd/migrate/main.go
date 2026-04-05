@@ -2,6 +2,7 @@ package main
 
 import (
 	"flag"
+	"fmt"
 	"log"
 
 	"github.com/golang-migrate/migrate/v4"
@@ -52,7 +53,7 @@ func main() {
 		}
 		version := flag.Args()[0]
 		v := 0
-		if _, err := log.Sscanf(version, "%d", &v); err != nil {
+		if _, err := fmt.Sscanf(version, "%d", &v); err != nil {
 			log.Fatalf("invalid version: %v", err)
 		}
 		if err := m.Force(v); err != nil {

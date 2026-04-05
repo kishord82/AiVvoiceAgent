@@ -108,7 +108,7 @@ func NewQueryRowWithContext(row pgx.Row) *QueryRowWithContext {
 	return &QueryRowWithContext{row: row}
 }
 
-// LogDB logs database operations
+// DBLogger logs database operations using pgx v5 tracelog interface
 type DBLogger struct {
 	logger *zap.Logger
 }
@@ -117,6 +117,6 @@ func NewDBLogger(logger *zap.Logger) *DBLogger {
 	return &DBLogger{logger: logger}
 }
 
-func (d *DBLogger) Log(ctx context.Context, level pgx.LogLevel, msg string, data map[string]interface{}) {
+func (d *DBLogger) Log(ctx context.Context, msg string, data map[string]interface{}) {
 	d.logger.Debug(msg, zap.Any("data", data))
 }

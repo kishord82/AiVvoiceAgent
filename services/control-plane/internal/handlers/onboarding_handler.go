@@ -9,7 +9,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"github.com/jackc/pgxpool"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/vaya-voice/vaya/control-plane/internal/db"
 	"github.com/vaya-voice/vaya/control-plane/internal/middleware"
 )
@@ -62,7 +63,7 @@ func (h *OnboardingHandler) UploadCSV(c *gin.Context) {
 	providerMap := make(map[string]string) // name -> id
 
 	// Process rows in transaction
-	err = db.WithTransaction(c.Request.Context(), h.pool, func(tx interface{}) error {
+	err = db.WithTransaction(c.Request.Context(), h.pool, func(tx pgx.Tx) error {
 		for i := 1; i < len(records); i++ {
 			if len(records[i]) < len(headers) {
 				continue // Skip malformed rows

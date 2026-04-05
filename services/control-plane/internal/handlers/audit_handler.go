@@ -5,7 +5,7 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	"github.com/jackc/pgxpool"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/vaya-voice/vaya/control-plane/internal/auth"
 	"github.com/vaya-voice/vaya/control-plane/internal/db"
 	"github.com/vaya-voice/vaya/control-plane/internal/middleware"

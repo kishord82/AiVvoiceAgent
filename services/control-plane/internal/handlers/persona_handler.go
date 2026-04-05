@@ -8,7 +8,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"github.com/jackc/pgxpool"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/vaya-voice/vaya/control-plane/internal/db"
 	"github.com/vaya-voice/vaya/control-plane/internal/middleware"
 	"github.com/vaya-voice/vaya/control-plane/internal/models"
@@ -129,7 +130,7 @@ func (h *PersonaHandler) CreatePersona(c *gin.Context) {
 
 	personalityJSON, _ := json.Marshal(req.Personality)
 
-	err := db.WithTransaction(c.Request.Context(), h.pool, func(tx interface{}) error {
+	err := db.WithTransaction(c.Request.Context(), h.pool, func(tx pgx.Tx) error {
 		_, err := h.pool.Exec(
 			c.Request.Context(),
 			`INSERT INTO voice_personas (id, tenant_id, name, voice_id, personality, language, status, created_at, updated_at)
@@ -206,7 +207,10 @@ func (h *PersonaHandler) UpdatePersona(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "persona updated"})
 }
 
-// Implement sql.Valuer for JSONB
-func (m map[string]interface{}) Value() (driver.Value, error) {
+// PersonalityMap is a type alias for implementing sql.Valuer for JSONB
+type PersonalityMap map[string]interface{}
+
+// Value implements sql.Valuer for PersonalityMap
+func (m PersonalityMap) Value() (driver.Value, error) {
 	return json.Marshal(m)
 }

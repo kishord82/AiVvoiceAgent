@@ -6,7 +6,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"github.com/jackc/pgxpool"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/vaya-voice/vaya/control-plane/internal/db"
 	"github.com/vaya-voice/vaya/control-plane/internal/middleware"
 	"github.com/vaya-voice/vaya/control-plane/internal/models"
@@ -108,7 +109,7 @@ func (h *ProviderHandler) CreateProvider(c *gin.Context) {
 	id := uuid.New().String()
 	status := "active"
 
-	err := db.WithTransaction(c.Request.Context(), h.pool, func(tx interface{}) error {
+	err := db.WithTransaction(c.Request.Context(), h.pool, func(tx pgx.Tx) error {
 		_, err := h.pool.Exec(
 			c.Request.Context(),
 			`INSERT INTO providers (id, tenant_id, name, title, department, phone, email, phonetic_alias, status, created_at, updated_at)
