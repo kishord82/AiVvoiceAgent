@@ -1,0 +1,165 @@
+version: "3.9"
+name: vaya
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: vaya-postgres
+    environment:
+      POSTGRES_USER: vaya
+      POSTGRES_PASSWORD: vaya_dev_2026
+      POSTGRES_DB: vaya
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vaya"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: vaya-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    container_name: vaya-minio
+    environment:
+      MINIO_ROOT_USER: vaya_minio
+      MINIO_ROOT_PASSWORD: vaya_minio_2026
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  nats:
+    image: nats:2-alpine
+    container_name: vaya-nats
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+    command: -js -m 8222
+    volumes:
+      - nats_data:/data
+
+  temporal:
+    image: temporalio/auto-setup:latest
+    container_name: vaya-temporal
+    environment:
+      DB: postgresql
+      DB_PORT: 5432
+      POSTGRES_USER: vaya
+      POSTGRES_PWD: vaya_dev_2026
+      POSTGRES_SEEDS: postgres
+    ports:
+      - "7233:7233"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  temporal-ui:
+    image: temporalio/ui:latest
+    container_name: vaya-temporal-ui
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+    ports:
+      - "8233:8080"
+    depends_on:
+      - temporal
+
+  vault:
+    image: hashicorp/vault:latest
+    container_name: vaya-vault
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID: vaya-dev-token
+      VAULT_DEV_LISTEN_ADDRESS: "0.0.0.0:8200"
+    ports:
+      - "8201:8200"
+    cap_add:
+      - IPC_LOCK
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0
+    container_name: vaya-keycloak
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/vaya
+      KC_DB_USERNAME: vaya
+      KC_DB_PASSWORD: vaya_dev_2026
+    ports:
+      - "8080:8080"
+    command: start-dev
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: vaya-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: vaya-grafana
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+    ports:
+      - "3001:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+
+  loki:
+    image: grafana/loki:latest
+    container_name: vaya-loki
+    ports:
+      - "3100:3100"
+    volumes:
+      - loki_data:/loki
+
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    container_name: vaya-jaeger
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "16686:16686"
+      - "4317:4317"
+      - "4318:4318"
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:
+  nats_data:
+  prometheus_data:
+  grafana_data:
+  loki_data:
