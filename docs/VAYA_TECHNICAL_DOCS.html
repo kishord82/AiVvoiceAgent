@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaya - Enterprise AI Voice Operations Platform | Technical Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4A1D96;
+            --primary-dark: #3D1678;
+            --accent: #0D9488;
+            --accent-light: #14B8A6;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --code-bg: #f1f5f9;
+            --error: #dc2626;
+            --success: #16a34a;
+            --warning: #ea580c;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        aside {
+            width: 280px;
+            background: var(--primary);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 2rem 1rem;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+        }
+
+        aside h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        aside .tagline {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        aside nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        aside nav a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        aside nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: var(--accent);
+        }
+
+        aside nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border-left-color: var(--accent);
+            font-weight: 600;
+        }
+
+        aside nav .section-title {
+            padding: 1rem 1rem 0.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 1rem;
+            font-weight: 700;
+        }
+
+        /* Main Content */
+        main {
+            margin-left: 280px;
+            padding: 2rem 3rem;
+            flex: 1;
+        }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .section:target {
+            background: rgba(13, 148, 136, 0.05);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary-dark);
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        ul, ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:hover {
+            background-color: var(--bg);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Code blocks */
+        pre {
+            background: var(--code-bg);
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+
+        code {
+            background: var(--code-bg);
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+        }
+
+        /* Diagrams */
+        .diagram {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card.info {
+            border-left: 4px solid #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .card.warning {
+            border-left: 4px solid var(--warning);
+            background: rgba(234, 88, 12, 0.05);
+        }
+
+        .card.success {
+            border-left: 4px solid var(--success);
+            background: rgba(22, 163, 74, 0.05);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .badge.primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .badge.accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        .badge.success {
+            background: var(--success);
+            color: white;
+        }
+
+        .badge.warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .grid-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .grid-item:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent);
+        }
+
+        .grid-item h4 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            aside {
+                width: 200px;
+                padding: 1.5rem 0.75rem;
+            }
+
+            aside h1 {
+                font-size: 1.2rem;
+            }
+
+            main {
+                margin-left: 200px;
+                padding: 1.5rem 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            aside {
+                width: 100%;
+                height: auto;
+                position: relative;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            main {
+                margin-left: 0;
+                padding: 1.5rem 1rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            th, td {
+                padding: 0.5rem 0.75rem;
+            }
+        }
+
+        .endpoint {
+            background: var(--code-bg);
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .method.get {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .method.post {
+            background: #16a34a;
+            color: white;
+        }
+
+        .method.put {
+            background: var(--primary);
+            color: white;
+        }
+
+        .method.delete {
+            background: var(--error);
+            color: white;
+        }
+
+        .method.websocket {
+            background: var(--accent);
+            color: white;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .feature-item {
+            padding: 1rem;
+            background: var(--bg);
+            border-radius: 4px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .feature-item strong {
+            color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside>
+            <h1>Vaya</h1>
+            <p class="tagline">AI Voice Platform</p>
+            <nav>
+                <div class="section-title">Core</div>
+                <a href="#overview">Overview & Architecture</a>
+                <a href="#tech-stack">Tech Stack</a>
+                <a href="#service-ports">Service Ports</a>
+                <a href="#database-schema">Database Schema</a>
+
+                <div class="section-title">API & Voice</div>
+                <a href="#api-reference">API Reference</a>
+                <a href="#decision-engine">Decision Engine</a>
+                <a href="#voice-pipeline">Voice Pipeline</a>
+
+                <div class="section-title">Operations</div>
+                <a href="#security">Security & Compliance</a>
+                <a href="#dashboard">Dashboard Features</a>
+                <a href="#development">Development Guide</a>
+                <a href="#booking-state">Call State Machine</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Header -->
+            <h1>Vaya</h1>
+            <p class="subtitle">Enterprise AI Voice Operations Platform for Hospitals, Hotels & Restaurants</p>
+
+            <!-- Overview Section -->
+            <section id="overview" class="section">
+                <h2>Overview & Architecture</h2>
+
+                <h3>What is Vaya?</h3>
+                <p>
+                    Vaya is an enterprise AI voice assistant platform designed for hospitals, hotels, and restaurants across India and South Asia.
+                    It provides real-time supervisor controls, intelligent call routing, and comprehensive analytics for voice automation.
+                    The platform is built on Pipecat for streaming voice processing with multi-cloud Voice Cell architecture.
+                </p>
+
+                <p>
+                    <strong>Product Name:</strong> Vaya (Sanskrit for voice, air, and life force)<br>
+                    <strong>Voice Persona:</strong> Soft, patient woman named Vaya<br>
+                    <strong>Compliance:</strong> DPDP (India), HIPAA-ready, GDPR-capable<br>
+                    <strong>Core Features:</strong> Multi-tenant SaaS, real-time supervisor controls, call analytics, intelligent routing
+                </p>
+
+                <h3>8-Layer Architecture</h3>
+                <p>The Vaya platform consists of 8 interconnected layers:</p>
+
+                <div class="diagram">
+┌─────────────────────────────────────────────────────────────────┐
+│  Layer 1: Frontend (React 19 + Next.js 15)                     │
+│  └─ Supervisor Dashboard, Admin Portal, Analytics, Settings    │
+├─────────────────────────────────────────────────────────────────┤
+│  Layer 2: API Gateway (Go + Gin, Port 8202)                    │
+│  └─ REST endpoints, WebSocket, Rate limiting, Auth             │
+├─────────────────────────────────────────────────────────────────┤
+│  Layer 3: Voice Pipeline (Python + FastAPI, Port 8100)         │
+│  └─ STT, VAD, NLU, LLM, TTS, Sentiment, Compliance            │
+├─────────────────────────────────────────────────────────────────┤
+│  Layer 4: Decision Engine (4-Tier LLM Routing)                 │
+│  └─ Tier 0 (Cache), Tier 1 (Mini), Tier 2 (Sonnet), Tier 3    │
+├─────────────────────────────────────────────────────────────────┤
+│  Layer 5: Compliance & Security                                 │
+│  └─ PHI Redaction, Hash-Chain Audit, PII Masking              │
+├─────────────────────────────────────────────────────────────────┤
+│  Layer 6: Data & Cache                                          │
+│  └─ PostgreSQL 16, Redis 7, MinIO S3                           │
+├─────────────────────────────────────────────────────────────────┤
+│  Layer 7: Message Queue & Workflow                              │
+│  └─ NATS JetStream, Temporal                                    │
+├─────────────────────────────────────────────────────────────────┤
+│  Layer 8: Observability                                         │
+│  └─ Prometheus, Grafana, Jaeger, Loki, Keycloak               │
+└─────────────────────────────────────────────────────────────────┘
+                </div>
+
+                <h3>Multi-Cloud Voice Cell Architecture</h3>
+                <p>
+                    Vaya operates on a multi-cloud Voice Cell model where each tenant or region can have dedicated voice processing cells.
+                    This architecture enables:
+                </p>
+                <ul>
+                    <li>Regional latency optimization (India-first deployment)</li>
+                    <li>Data residency compliance (recordings stay in region)</li>
+                    <li>Independent scaling per tenant</li>
+                    <li>Failover and redundancy across clouds</li>
+                    <li>Multi-provider telephony support (Twilio, Exotel)</li>
+                </ul>
+            </section>
+
+            <!-- Tech Stack Section -->
+            <section id="tech-stack" class="section">
+                <h2>Tech Stack</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Layer</th>
+                            <th>Technology</th>
+                            <th>Key Features</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Voice Pipeline</strong></td>
+                            <td>Python 3.12 + Pipecat + FastAPI</td>
+                            <td>Real-time streaming audio (port 8100)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Control Plane</strong></td>
+                            <td>Go 1.23 + Gin</td>
+                            <td>REST API + WebSocket supervisor (port 8202)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dashboard</strong></td>
+                            <td>React 19 + Next.js 15 + TypeScript 5</td>
+                            <td>Admin + Supervisor UI (port 3000)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Database</strong></td>
+                            <td>PostgreSQL 16 + RLS</td>
+                            <td>Multi-tenant data isolation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cache</strong></td>
+                            <td>Redis 7</td>
+                            <td>Session state, feature flags, audit cache</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Storage</strong></td>
+                            <td>MinIO S3</td>
+                            <td>Recording storage, encrypted dual-channel</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Message Queue</strong></td>
+                            <td>NATS JetStream</td>
+                            <td>Inter-service event streaming</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Workflow</strong></td>
+                            <td>Temporal</td>
+                            <td>Saga orchestration for call flows</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Secrets</strong></td>
+                            <td>HashiCorp Vault</td>
+                            <td>Transit engine for FLE (dev mode)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Auth</strong></td>
+                            <td>Keycloak 24</td>
+                            <td>JWT + MFA (TOTP) for supervisors</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Monitoring</strong></td>
+                            <td>Prometheus + Grafana</td>
+                            <td>Metrics + alerting (Grafana: 3001)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tracing</strong></td>
+                            <td>Jaeger</td>
+                            <td>Distributed tracing (port 16686)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Logging</strong></td>
+                            <td>Loki</td>
+                            <td>Log aggregation with labels</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Email (Dev)</strong></td>
+                            <td>MailHog</td>
+                            <td>Development email testing (port 8025)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Service Ports Section -->
+            <section id="service-ports" class="section">
+                <h2>Service Ports & Endpoints</h2>
+
+                <p>All services run in Docker containers. The dev container has connectivity to all services via service names (not localhost).</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Port</th>
+                            <th>Protocol</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Voice Pipeline</strong></td>
+                            <td>8100</td>
+                            <td>WebSocket / HTTP</td>
+                            <td>Real-time audio streaming, API endpoints</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Control Plane API</strong></td>
+                            <td>8202</td>
+                            <td>HTTP + WebSocket</td>
+                            <td>REST API for all operations</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dashboard</strong></td>
+                            <td>3000</td>
+                            <td>HTTP</td>
+                            <td>React frontend</td>
+                        </tr>
+                        <tr>
+                            <td><strong>PostgreSQL</strong></td>
+                            <td>5432</td>
+                            <td>TCP</td>
+                            <td>Primary database</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Redis</strong></td>
+                            <td>6379</td>
+                            <td>TCP</td>
+                            <td>Cache and session storage</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MinIO API</strong></td>
+                            <td>9000</td>
+                            <td>HTTP</td>
+                            <td>S3-compatible storage API</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MinIO Console</strong></td>
+                            <td>9001</td>
+                            <td>HTTP</td>
+                            <td>MinIO web UI</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NATS</strong></td>
+                            <td>4222</td>
+                            <td>TCP</td>
+                            <td>Message broker</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Temporal gRPC</strong></td>
+                            <td>7233</td>
+                            <td>gRPC</td>
+                            <td>Workflow server</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Temporal HTTP</strong></td>
+                            <td>8233</td>
+                            <td>HTTP</td>
+                            <td>Temporal UI & API</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Keycloak</strong></td>
+                            <td>8080</td>
+                            <td>HTTP</td>
+                            <td>Identity & access management</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vault</strong></td>
+                            <td>8201</td>
+                            <td>HTTP</td>
+                            <td>Secrets management</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Prometheus</strong></td>
+                            <td>9090</td>
+                            <td>HTTP</td>
+                            <td>Metrics collection</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Grafana</strong></td>
+                            <td>3001</td>
+                            <td>HTTP</td>
+                            <td>Metrics visualization</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Jaeger UI</strong></td>
+                            <td>16686</td>
+                            <td>HTTP</td>
+                            <td>Distributed tracing UI</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MailHog UI</strong></td>
+                            <td>8025</td>
+                            <td>HTTP</td>
+                            <td>Email testing UI</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Database Schema Section -->
+            <section id="database-schema" class="section">
+                <h2>Database Schema</h2>
+
+                <p>
+                    Vaya uses PostgreSQL 16 with Row-Level Security (RLS) for multi-tenant data isolation.
+                    The schema spans 5 migrations with 21+ tables, comprehensive indexing, and hash-chain audit logging.
+                </p>
+
+                <h3>Migration 001: Tenants</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Table</th>
+                            <th>Key Columns</th>
+                            <th>Indexes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>tenants</strong></td>
+                            <td>id (UUID), name, slug, vertical, region, compliance_mode, subscription_tier, max_concurrent_calls, is_active, config (JSONB)</td>
+                            <td>slug (UNIQUE), active</td>
+                        </tr>
+                        <tr>
+                            <td><strong>tenant_api_keys</strong></td>
+                            <td>id, tenant_id, key_hash, key_prefix, name, scopes, is_active, expires_at, last_used_at</td>
+                            <td>tenant_id, prefix</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Migration 002: Knowledge Base & Configuration</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Table</th>
+                            <th>Key Columns</th>
+                            <th>Indexes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>knowledge_entries</strong></td>
+                            <td>id, tenant_id, category, intent, question, answer, language, priority, is_active</td>
+                            <td>tenant_id, intent, category, full-text search</td>
+                        </tr>
+                        <tr>
+                            <td><strong>providers</strong></td>
+                            <td>id, tenant_id, name, title, department, speciality, phone, schedule (JSONB), phonetic_aliases, pronunciation_ssml</td>
+                            <td>tenant_id, name (trigram)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>departments</strong></td>
+                            <td>id, tenant_id, name, description, phone, extension, routing_rules (JSONB), hours (JSONB)</td>
+                            <td>tenant_id</td>
+                        </tr>
+                        <tr>
+                            <td><strong>voice_personas</strong></td>
+                            <td>id, tenant_id, name, language, tts_provider, tts_voice_id, speaking_rate, greeting, filler_phrases, empathetic_phrases</td>
+                            <td>tenant_id</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Migration 003: Call Sessions & Conversations</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Table</th>
+                            <th>Key Columns</th>
+                            <th>Indexes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>call_sessions</strong></td>
+                            <td>id, tenant_id, call_sid, direction, caller_phone, status, language, persona_id, primary_intent, sentiment_score, llm_tier_used, duration_seconds, latency_p50_ms, latency_p95_ms, supervisor_id, recording_path, transcript (JSONB), entities (JSONB)</td>
+                            <td>tenant_id, status, caller_phone, started_at</td>
+                        </tr>
+                        <tr>
+                            <td><strong>conversation_turns</strong></td>
+                            <td>id, session_id, tenant_id, turn_number, speaker, transcript, intent, sentiment_score, llm_tier, tokens_used, latency_ms, decision_source, was_barge_in, entities (JSONB)</td>
+                            <td>session_id, tenant_id</td>
+                        </tr>
+                        <tr>
+                            <td><strong>supervisor_actions</strong></td>
+                            <td>id, session_id, tenant_id, supervisor_id, action_type, message, created_at</td>
+                            <td>session_id</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Migration 004: Audit & Compliance</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Table</th>
+                            <th>Key Columns</th>
+                            <th>Features</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>audit.audit_log</strong></td>
+                            <td>id (BIGSERIAL), event_id, tenant_id, actor_id, action, resource_type, resource_id, prev_hash, current_hash (SHA-256)</td>
+                            <td>Hash-chain immutable, 6-year retention</td>
+                        </tr>
+                        <tr>
+                            <td><strong>recordings</strong></td>
+                            <td>id, tenant_id, session_id, channel, format, duration_seconds, storage_path, encryption_key_id, checksum_sha256, retention_until</td>
+                            <td>Dual-channel AES-256 encrypted</td>
+                        </tr>
+                        <tr>
+                            <td><strong>consent_records</strong></td>
+                            <td>id, tenant_id, caller_phone, consent_type, is_granted, granted_at, consent_method</td>
+                            <td>DPDP/HIPAA tracking</td>
+                        </tr>
+                        <tr>
+                            <td><strong>audit.phi_access_log</strong></td>
+                            <td>id, event_id, tenant_id, actor_id, action, reason, prev_hash, current_hash</td>
+                            <td>Separate PHI access tracking, hash-chain</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Migration 005: Usage & Feature Flags</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Table</th>
+                            <th>Key Columns</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>usage_records</strong></td>
+                            <td>id, tenant_id, record_type, quantity, unit_cost, total_cost, session_id, provider, tier, recorded_at</td>
+                            <td>Per-call granular metering</td>
+                        </tr>
+                        <tr>
+                            <td><strong>usage_daily_summary</strong></td>
+                            <td>id, tenant_id, date, total_calls, contained_calls, escalated_calls, tier0_calls, tier1_calls, tier2_calls, tier3_calls, total_cost, avg_latency_ms, avg_sentiment, peak_concurrent</td>
+                            <td>Daily aggregates for billing & analytics</td>
+                        </tr>
+                        <tr>
+                            <td><strong>feature_flags</strong></td>
+                            <td>id, name, is_enabled, tenant_overrides (JSONB), metadata</td>
+                            <td>Platform + tenant-level feature toggling</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>RLS & Security</h3>
+                <p>
+                    <strong>Every tenant table has RLS enabled.</strong> Policies enforce isolation via <code>app.current_tenant</code> session variable.
+                    This is set by the control plane middleware on every request.
+                </p>
+
+                <p>
+                    <strong>Hash-Chain Audit:</strong> Immutable SHA-256 chains on audit_log and phi_access_log tables.
+                    Any tampering is detectable via chain verification.
+                </p>
+
+                <p>
+                    <strong>Updated-at Triggers:</strong> Automatic timestamp updates on all mutable tables via PostgreSQL triggers.
+                </p>
+            </section>
+
+            <!-- API Reference Section -->
+            <section id="api-reference" class="section">
+                <h2>API Reference</h2>
+
+                <p>
+                    All API endpoints are served by the Control Plane (port 8202). Authentication requires JWT tokens.
+                    Base URL: <code>/api/v1</code>
+                </p>
+
+                <h3>Health & Status</h3>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /health<br>
+                    System health check (no auth required)
+                </div>
+
+                <h3>Tenant Management</h3>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/tenants<br>
+                    List all tenants (requires admin role)
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/tenants<br>
+                    Create new tenant (requires admin role)
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/tenants/:id<br>
+                    Get tenant details
+                </div>
+                <div class="endpoint">
+                    <span class="method put">PUT</span> /api/v1/tenants/:id<br>
+                    Update tenant configuration
+                </div>
+                <div class="endpoint">
+                    <span class="method delete">DELETE</span> /api/v1/tenants/:id<br>
+                    Delete tenant (requires admin role)
+                </div>
+
+                <h3>Knowledge Base</h3>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/knowledge<br>
+                    List knowledge entries
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/knowledge<br>
+                    Create knowledge entry
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/knowledge/search?q=query<br>
+                    Full-text search knowledge base
+                </div>
+                <div class="endpoint">
+                    <span class="method put">PUT</span> /api/v1/knowledge/:id<br>
+                    Update knowledge entry
+                </div>
+                <div class="endpoint">
+                    <span class="method delete">DELETE</span> /api/v1/knowledge/:id<br>
+                    Delete knowledge entry
+                </div>
+
+                <h3>Providers (Staff Directory)</h3>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/providers<br>
+                    List providers
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/providers<br>
+                    Create provider
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/providers/search?q=name<br>
+                    Search providers by name
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/providers/:pid<br>
+                    Get provider details
+                </div>
+                <div class="endpoint">
+                    <span class="method put">PUT</span> /api/v1/providers/:pid<br>
+                    Update provider
+                </div>
+
+                <h3>Departments</h3>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/departments<br>
+                    List departments
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/departments<br>
+                    Create department
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/departments/:id<br>
+                    Get department details
+                </div>
+                <div class="endpoint">
+                    <span class="method put">PUT</span> /api/v1/departments/:id<br>
+                    Update department
+                </div>
+
+                <h3>Voice Personas</h3>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/personas<br>
+                    List voice personas
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/personas<br>
+                    Create voice persona
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/personas/:id<br>
+                    Get persona details
+                </div>
+                <div class="endpoint">
+                    <span class="method put">PUT</span> /api/v1/personas/:id<br>
+                    Update persona
+                </div>
+
+                <h3>Call Sessions</h3>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/sessions<br>
+                    List call sessions (with filters: status, date range)
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/sessions/:sid<br>
+                    Get session details
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/sessions/:sid/transcript<br>
+                    Get full transcript with sentiment per turn
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/sessions/:sid/supervisor-action<br>
+                    Record supervisor action (listen, whisper, takeover, etc.)
+                </div>
+
+                <h3>Usage & Metering</h3>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/usage<br>
+                    Get usage for current tenant
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/usage/daily<br>
+                    Get daily usage summary
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/usage/record<br>
+                    Record usage event (internal use)
+                </div>
+
+                <h3>CSV Onboarding</h3>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/onboard/csv<br>
+                    Upload CSV (providers, departments, knowledge)
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/onboard/validate-csv<br>
+                    Validate CSV without importing
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/onboard/status<br>
+                    Get onboarding status
+                </div>
+
+                <h3>Feature Flags</h3>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/features<br>
+                    List all feature flags
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/features/:name<br>
+                    Get feature flag status
+                </div>
+                <div class="endpoint">
+                    <span class="method put">PUT</span> /api/v1/features/:name<br>
+                    Update platform feature flag (admin only)
+                </div>
+                <div class="endpoint">
+                    <span class="method put">PUT</span> /api/v1/features/:name/tenant<br>
+                    Override feature flag for tenant (admin only)
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/features/check?name=flag_name<br>
+                    Check if feature is enabled for current tenant
+                </div>
+
+                <h3>Audit & Compliance</h3>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/audit<br>
+                    Get audit log (hash-chain immutable)
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/audit/phi<br>
+                    Get PHI access log (separate tracking)
+                </div>
+
+                <h3>WebSocket: Supervisor Live Feed</h3>
+                <div class="endpoint">
+                    <span class="method websocket">WS</span> /api/v1/ws/supervisor/:tenant_id/:supervisor_id<br>
+                    Real-time feed of active calls, sentiment, latency, supervisor controls
+                </div>
+
+                <h3>Voice Pipeline Endpoints (Port 8100)</h3>
+
+                <h4>Call Management</h4>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/calls/inbound<br>
+                    Receive inbound call webhook from Twilio/Exotel
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/calls/outbound<br>
+                    Initiate outbound call
+                </div>
+
+                <h4>Session Management</h4>
+                <div class="endpoint">
+                    <span class="method get">GET</span> /api/v1/sessions/active<br>
+                    Get active sessions for tenant
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/sessions/:id/supervisor/whisper<br>
+                    Send whisper message to AI agent (not caller)
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/sessions/:id/supervisor/takeover<br>
+                    Supervisor takes over the call
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/sessions/:id/supervisor/pause<br>
+                    Pause AI processing
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/sessions/:id/supervisor/release<br>
+                    Release control back to AI agent
+                </div>
+
+                <h4>Webhooks</h4>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/webhooks/twilio/voice<br>
+                    Twilio voice event callback
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/webhooks/exotel/voice<br>
+                    Exotel voice event callback
+                </div>
+
+                <h4>CSV Onboarding (Voice Pipeline)</h4>
+                <div class="endpoint">
+                    <span class="method post">POST</span> /api/v1/onboarding/csv<br>
+                    Upload CSV for bulk import
+                </div>
+            </section>
+
+            <!-- Decision Engine Section -->
+            <section id="decision-engine" class="section">
+                <h2>Decision Engine: 4-Tier LLM Routing</h2>
+
+                <p>
+                    Vaya uses an intelligent 4-tier decision engine that routes each call decision to the most cost-effective and latency-optimal LLM.
+                    The system progressively escalates through tiers only when necessary, ensuring high containment rates and low cost per call.
+                </p>
+
+                <h3>Tier Specifications</h3>
+
+                <div class="card info">
+                    <h4>Tier 0: Configuration & Cache</h4>
+                    <p><strong>Latency:</strong> &lt;20ms | <strong>Cost:</strong> $0/call</p>
+                    <p>No LLM inference. Matches hardcoded routing rules (business hours, department availability, static FAQs).</p>
+                    <ul>
+                        <li>Config rules (hours, phone number mapping)</li>
+                        <li>Exact knowledge base match (FAQ lookup)</li>
+                        <li>Cached responses from Redis</li>
+                        <li>Zero computational cost</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h4>Tier 1: GPT-4o-mini / Llama 2</h4>
+                    <p><strong>Latency:</strong> 150-250ms | <strong>Cost:</strong> ₹0.12/call</p>
+                    <p>Quick routing decisions. Lightweight intent classification. Simple FAQ lookups.</p>
+                    <ul>
+                        <li>Intent classification (which department?)</li>
+                        <li>Simple appointment scheduling</li>
+                        <li>FAQ-guided responses</li>
+                        <li>Low latency, low cost</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h4>Tier 2: Claude Sonnet</h4>
+                    <p><strong>Latency:</strong> 300-600ms | <strong>Cost:</strong> ₹0.48/call</p>
+                    <p>Complex intent understanding, multi-turn conversations, knowledge base reasoning.</p>
+                    <ul>
+                        <li>Multi-turn dialogue</li>
+                        <li>Complex intent reasoning</li>
+                        <li>Knowledge base synthesis</li>
+                        <li>Balanced latency & capability</li>
+                    </ul>
+                </div>
+
+                <div class="card success">
+                    <h4>Tier 3: Claude Opus (Extended Context)</h4>
+                    <p><strong>Latency:</strong> 500ms+ | <strong>Cost:</strong> ₹1.20/call</p>
+                    <p>Supervisor-escalated calls. Complex business logic. Last-resort fallback.</p>
+                    <ul>
+                        <li>Escalated supervisor calls</li>
+                        <li>Complex multi-context reasoning</li>
+                        <li>Full business logic</li>
+                        <li>Fallback for all other failures</li>
+                    </ul>
+                </div>
+
+                <h3>Routing Logic (Strict Gating Rules)</h3>
+
+                <p>The decision engine enforces 4 strict gating rules to ensure quality and cost optimization:</p>
+
+                <div class="card warning">
+                    <h4>Rule 1: Attempt Tier 0 First (Always)</h4>
+                    <p>Check config rules and cache before any LLM. If exact match found, return immediately.</p>
+                </div>
+
+                <div class="card warning">
+                    <h4>Rule 2: Tier 1 Only If Confidence < 80%</h4>
+                    <p>If Tier 0 finds a partial match but confidence is &lt;80%, escalate to Tier 1. Tier 1 provides second opinion with cost ₹0.12.</p>
+                </div>
+
+                <div class="card warning">
+                    <h4>Rule 3: Tier 2 Only If Tier 1 Uncertain (Confidence < 70%)</h4>
+                    <p>If Tier 1 still returns low confidence, escalate to Tier 2 (Claude Sonnet). Tier 2 has access to full knowledge base and multi-turn context.</p>
+                </div>
+
+                <div class="card warning">
+                    <h4>Rule 4: Tier 3 Only If All Above Fail or Supervisor Escalates</h4>
+                    <p>Tier 3 is last resort (LLM timeout, supervisor direct escalation, Tier 2 explicit uncertain). Cost ₹1.20 per escalation.</p>
+                </div>
+
+                <h3>Cost Optimization & Metrics</h3>
+
+                <p>Daily usage summary tracks Tier distribution to measure containment effectiveness:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Good Target</th>
+                            <th>Tracked</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Tier 0 hit rate</td>
+                            <td>&gt;60%</td>
+                            <td>tier0_calls / total_calls</td>
+                        </tr>
+                        <tr>
+                            <td>Tier 1 hit rate</td>
+                            <td>20-30%</td>
+                            <td>tier1_calls / total_calls</td>
+                        </tr>
+                        <tr>
+                            <td>Tier 2 hit rate</td>
+                            <td>5-10%</td>
+                            <td>tier2_calls / total_calls</td>
+                        </tr>
+                        <tr>
+                            <td>Tier 3 escalation</td>
+                            <td>&lt;5%</td>
+                            <td>tier3_calls / total_calls</td>
+                        </tr>
+                        <tr>
+                            <td>Average cost per call</td>
+                            <td>&lt;₹0.15</td>
+                            <td>total_cost / total_calls</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Voice Pipeline Section -->
+            <section id="voice-pipeline" class="section">
+                <h2>Voice Pipeline Architecture</h2>
+
+                <p>
+                    The Voice Pipeline is the core real-time audio processing engine built on Pipecat (Python 3.12 + FastAPI, port 8100).
+                    It handles the complete speech-to-response flow with advanced compliance and real-time supervisor controls.
+                </p>
+
+                <h3>8-Layer Streaming Pipeline</h3>
+
+                <div class="diagram">
+Caller Audio (WebSocket/RTP)
+     ↓
+┌────────────────────────────────────────────┐
+│ Layer 1: Noise Suppression (RNNoise)       │
+│ Remove background noise, echo               │
+│ Target: < 30ms latency                      │
+└────────────────────────────────────────────┘
+     ↓
+┌────────────────────────────────────────────┐
+│ Layer 2: Voice Activity Detection (VAD)     │
+│ Silero VAD engine                           │
+│ Detect speech vs. silence                   │
+│ Enable barge-in support                     │
+└────────────────────────────────────────────┘
+     ↓
+┌────────────────────────────────────────────┐
+│ Layer 3: Speech-to-Text (STT)              │
+│ Deepgram, Sarvam AI, Cartesia              │
+│ Support: English + Hindi/Regional          │
+│ Streaming transcription < 200ms            │
+└────────────────────────────────────────────┘
+     ↓
+┌────────────────────────────────────────────┐
+│ Layer 4: Decision Engine (4-Tier LLM)      │
+│ Route to Tier 0/1/2/3 based on intent      │
+│ Confidence-driven escalation                │
+│ Target latency: 800ms P50, 1200ms P95      │
+└────────────────────────────────────────────┘
+     ↓
+┌────────────────────────────────────────────┐
+│ Layer 5: Text-to-Speech (TTS)              │
+│ Azure, Sarvam AI, Cartesia                 │
+│ Natural voice: Vaya (woman, patient)       │
+│ SSML support for prosody control           │
+└────────────────────────────────────────────┘
+     ↓
+┌────────────────────────────────────────────┐
+│ Layer 6: Barge-in & Interruptibility       │
+│ Detect caller speech during TTS            │
+│ Interrupt playback, restart VAD listening  │
+│ Reduce frustration (no "wait for tone")    │
+└────────────────────────────────────────────┘
+     ↓
+┌────────────────────────────────────────────┐
+│ Layer 7: Real-time Sentiment Analysis      │
+│ Text-based: intent, keywords               │
+│ Acoustic: tone, emotion classifier         │
+│ Score: -1.0 (angry) to +1.0 (satisfied)   │
+└────────────────────────────────────────────┘
+     ↓
+┌────────────────────────────────────────────┐
+│ Layer 8: Compliance & Logging              │
+│ PHI Redaction (Presidio + India-specific)  │
+│ Recording upload (MinIO, AES-256 encrypted)│
+│ Audit log (hash-chain immutable)           │
+│ Consent verification (DPDP)                │
+└────────────────────────────────────────────┘
+     ↓
+Response to Caller (WebSocket/RTP)
+                </div>
+
+                <h3>Latency SLA & Optimization</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Target</th>
+                            <th>Measurement</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>P50 Latency</strong></td>
+                            <td>800ms</td>
+                            <td>From speech end to LLM response ready</td>
+                        </tr>
+                        <tr>
+                            <td><strong>P95 Latency</strong></td>
+                            <td>1200ms</td>
+                            <td>95th percentile</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Barge-in Detection</strong></td>
+                            <td>&lt;200ms</td>
+                            <td>From caller speech start to interrupt</td>
+                        </tr>
+                        <tr>
+                            <td><strong>STT Streaming Chunk</strong></td>
+                            <td>&lt;150ms</td>
+                            <td>Per audio frame</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Filler Phrases for Latency Masking</h3>
+
+                <p>When LLM latency approaches SLA limit, inject filler phrases to maintain perceived responsiveness:</p>
+
+                <div class="diagram">
+Caller: "Main Cardiology main appointment chahti hoon"
+     ↓
+STT detects speech end
+     ↓
+Decision Engine: Tier 1 query starts (150ms)
+     ↓
+Latency > 300ms?
+  ├─ YES: TTS "Ek second dijiye, main check karti hoon"
+  │       (Plays 2.5 sec filler while Tier 2 processes)
+  │
+  └─ NO: Wait silently (Tier 1 response ready within 200ms)
+     ↓
+Tier 1 completes, generate full response
+     ↓
+Response: "Bilkul, Cardiology mein Dr. Sharma ko assign kar degi"
+                </div>
+
+                <h3>Supervisor Controls</h3>
+
+                <p>Real-time supervisor intervention via WebSocket channel:</p>
+
+                <ul>
+                    <li><strong>Listen:</strong> Agent audio only (no interference, read-only monitoring)</li>
+                    <li><strong>Whisper:</strong> Send text-to-speech to AI agent only (caller unaware)</li>
+                    <li><strong>Pause:</strong> Freeze AI processing (supervisor takes context)</li>
+                    <li><strong>Takeover:</strong> AI role fully transferred to supervisor (agent off call)</li>
+                    <li><strong>Release:</strong> Return control to AI agent</li>
+                    <li><strong>All actions logged:</strong> Supervisor ID, reason, timestamp, call context</li>
+                </ul>
+
+                <h3>STT Providers</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Provider</th>
+                            <th>Languages</th>
+                            <th>Latency</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Deepgram</strong></td>
+                            <td>English, 15+ languages</td>
+                            <td>100-150ms</td>
+                            <td>Low latency, high accuracy</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sarvam AI</strong></td>
+                            <td>Hindi, Tamil, Telugu, Kannada, Malayalam</td>
+                            <td>200-300ms</td>
+                            <td>India regional languages</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cartesia</strong></td>
+                            <td>English, multilingual</td>
+                            <td>120-200ms</td>
+                            <td>Natural, expressive</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>TTS Providers</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Provider</th>
+                            <th>Languages</th>
+                            <th>Voices</th>
+                            <th>SSML Support</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Azure Cognitive Services</strong></td>
+                            <td>90+ languages</td>
+                            <td>300+ voices</td>
+                            <td>Full SSML</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sarvam AI</strong></td>
+                            <td>Hindi, Tamil, Telugu, Kannada, Malayalam</td>
+                            <td>Multiple Indian voices</td>
+                            <td>Partial</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cartesia</strong></td>
+                            <td>English, multilingual</td>
+                            <td>Expressive voices</td>
+                            <td>Full SSML</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Security & Compliance Section -->
+            <section id="security" class="section">
+                <h2>Security & Compliance</h2>
+
+                <h3>HIPAA & DPDP Compliance</h3>
+
+                <p>Vaya is built from the ground up for healthcare and India data protection regulations.</p>
+
+                <ul>
+                    <li><strong>HIPAA (USA):</strong> BAA-ready, immutable audit logs, encryption at rest/transit</li>
+                    <li><strong>DPDP (India):</strong> Consent tracking, purpose limitation, data residency</li>
+                    <li><strong>GDPR (EU):</strong> Data subject rights, right to be forgotten, privacy by design</li>
+                </ul>
+
+                <h3>PHI Redaction</h3>
+
+                <p>
+                    Presidio-based PII/PHI redaction applied to all transcripts, logs, and outputs.
+                    18 HIPAA identifiers + India-specific sensitive data.
+                </p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Identifiers Detected</th>
+                            <th>Redaction Mode</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>US Healthcare</strong></td>
+                            <td>SSN, MRN, Medical Record #, Health Plan ID, Dates, IP addresses</td>
+                            <td>Mask (***) or hash</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contact Info</strong></td>
+                            <td>Email, Phone, Fax, Address</td>
+                            <td>Mask or placeholder</td>
+                        </tr>
+                        <tr>
+                            <td><strong>India-Specific</strong></td>
+                            <td>Aadhaar (12-digit), PAN, GSTIN, Indian phone (+91)</td>
+                            <td>Mask (last 4 visible)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Banking</strong></td>
+                            <td>Bank account, IFSC, routing number</td>
+                            <td>Mask (last 4 visible)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Hash-Chain Audit Logs</h3>
+
+                <p>
+                    Immutable SHA-256 chain for all PHI access. Any tampering is detectable via chain verification.
+                    Separate audit log and PHI access log with 6-year retention.
+                </p>
+
+                <div class="card info">
+                    <strong>Audit Log Structure:</strong>
+                    <pre>
+id | event_id | tenant_id | action | prev_hash | current_hash | created_at
+   |          |           |        |           |              |
+   1 | <uuid>   | <t1>      | CREATE | 0000...0 | f3a2b4c5... | 2026-04-05
+   2 | <uuid>   | <t1>      | READ   | f3a2b4c5 | 8d1e9f6a... | 2026-04-05
+   3 | <uuid>   | <t2>      | UPDATE | 8d1e9f6a | 2c7b3e9f... | 2026-04-05
+                    </pre>
+                    Tampering attempt on row 2 would break hashes in rows 3+, making it immediately detectable.
+                </div>
+
+                <h3>Encrypted Dual-Channel Recordings</h3>
+
+                <p>
+                    Call recordings are encrypted with AES-256. Caller and agent channels are stored separately.
+                    Encryption keys are managed via Vault transit engine.
+                </p>
+
+                <ul>
+                    <li><strong>Caller Channel:</strong> Incoming audio from caller (encrypted, separate file)</li>
+                    <li><strong>Agent Channel:</strong> Vaya AI voice (encrypted, separate file)</li>
+                    <li><strong>Mixed Channel:</strong> Combined for playback (optional)</li>
+                    <li><strong>Storage:</strong> MinIO S3, with checksum verification</li>
+                    <li><strong>Retention:</strong> Configurable (1-7 years), auto-delete after retention period</li>
+                </ul>
+
+                <h3>RLS (Row-Level Security)</h3>
+
+                <p>
+                    PostgreSQL RLS enforced on every tenant table. Policies check <code>app.current_tenant</code>
+                    session variable set by control plane middleware.
+                </p>
+
+                <ul>
+                    <li><strong>Every request:</strong> Tenant context set before any query</li>
+                    <li><strong>Cross-tenant access:</strong> Returns 0 rows (blocked at DB level)</li>
+                    <li><strong>Admin override:</strong> <code>app.is_platform_admin</code> flag for platform operations</li>
+                </ul>
+
+                <h3>Vault Transit Encryption</h3>
+
+                <p>Sensitive fields encrypted with Vault transit engine (production). Dev mode reads from env vars.</p>
+
+                <ul>
+                    <li>GSTIN, PAN, Bank account, IFSC, Aadhaar</li>
+                    <li>Encrypted at rest in PostgreSQL</li>
+                    <li>Decrypted only on demand by authorized services</li>
+                    <li>Audit log tracks all transit operations</li>
+                </ul>
+
+                <h3>Authentication & Authorization</h3>
+
+                <ul>
+                    <li><strong>Keycloak 24:</strong> Identity provider</li>
+                    <li><strong>JWT:</strong> Bearer token on all API requests</li>
+                    <li><strong>TOTP MFA:</strong> Multi-factor authentication for supervisors</li>
+                    <li><strong>Role-Based Access Control (RBAC):</strong> admin, supervisor, user, api_client</li>
+                    <li><strong>API Key Management:</strong> Tenant-scoped API keys with expiration & scopes</li>
+                </ul>
+
+                <h3>Consent Tracking (DPDP/HIPAA)</h3>
+
+                <p>
+                    Before any recording or AI interaction, Vaya checks consent records.
+                    Consent is tracked per caller_phone and consent_type.
+                </p>
+
+                <ul>
+                    <li><strong>Recording Consent:</strong> "May I record this call?"</li>
+                    <li><strong>Data Processing Consent:</strong> "Can AI analyze this call?"</li>
+                    <li><strong>AI Interaction Consent:</strong> "May I transfer to AI assistant?"</li>
+                    <li><strong>Marketing Consent:</strong> "Can we send offers/updates?"</li>
+                </ul>
+            </section>
+
+            <!-- Dashboard Features Section -->
+            <section id="dashboard" class="section">
+                <h2>Dashboard Features</h2>
+
+                <p>
+                    The Vaya Dashboard (React 19 + Next.js 15, port 3000) provides real-time supervisor monitoring,
+                    admin configuration, and analytics across all tenants.
+                </p>
+
+                <h3>Supervisor Dashboard</h3>
+
+                <p>Real-time monitoring and control of active calls.</p>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <strong>Live Call Grid</strong>
+                        <p>Display all active calls with caller phone, intent, latency, sentiment, cost estimate, LLM tier used</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Real-time Transcript</strong>
+                        <p>Sentiment per turn, entity extraction, intent labels, decision source (cache vs. LLM)</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Sentiment Gauge</strong>
+                        <p>Circular gauge showing -1.0 (angry) to +1.0 (satisfied) with trend indicator</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Latency Sparkline</strong>
+                        <p>Last 10 latency measurements showing P50, P95, current values</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Supervisor Controls</strong>
+                        <p>Listen, Whisper, Pause, Takeover, Release with confirmation dialogs</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Alert Sidebar</strong>
+                        <p>Dismissible, color-coded alerts (severity: info, warning, error)</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Quick Stats</strong>
+                        <p>Active calls, avg latency, avg sentiment, containment rate</p>
+                    </div>
+                </div>
+
+                <h3>Admin Portal</h3>
+
+                <p>Configuration and management for tenants and platforms.</p>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <strong>Tenant Management</strong>
+                        <p>Create, edit, delete tenants. Set subscription tier, region, compliance mode, max concurrent calls</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Knowledge Base Editor</strong>
+                        <p>CRUD knowledge entries. Bulk import CSV. Filter by category/intent. Full-text search</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Provider Directory</strong>
+                        <p>Manage doctors, staff, departments. Phonetic aliases, schedules, department assignment</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Voice Personas</strong>
+                        <p>Configure TTS provider, language, speaking rate, pitch, greeting, filler phrases</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>CSV Onboarding Wizard</strong>
+                        <p>5-step flow: upload → review → configure → test → go-live</p>
+                    </div>
+                </div>
+
+                <h3>Analytics Dashboard</h3>
+
+                <p>Key metrics and trends for business intelligence.</p>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <strong>Key Metrics</strong>
+                        <p>Total calls, containment rate, avg latency, cost per call, peak concurrent</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Call Volume Chart</strong>
+                        <p>Line or bar chart, hourly/daily breakdown. Trend analysis</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>LLM Tier Distribution</strong>
+                        <p>Pie chart showing Tier 0/1/2/3 percentage and cost breakdown</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Sentiment Trend Chart</strong>
+                        <p>Area chart with hourly average sentiment</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Tier 0 Hit Rate</strong>
+                        <p>Track config/cache effectiveness and cost savings</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Top Unanswered Questions</strong>
+                        <p>Sortable table with "Add to KB" quick action</p>
+                    </div>
+                </div>
+
+                <h3>Settings Page</h3>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <strong>System Health</strong>
+                        <p>Pipeline, API, DB uptime status. Green/yellow/red indicator</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Feature Flags</strong>
+                        <p>Toggles with rollout percentage. Platform + tenant overrides</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>API Key Management</strong>
+                        <p>Create, reveal, copy, rotate API keys with scopes & expiration</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Audit Logs</strong>
+                        <p>Recent actions, user, timestamp, resource. Searchable</p>
+                    </div>
+                </div>
+
+                <h3>Component Library</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Component Type</th>
+                            <th>Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Layout</strong></td>
+                            <td>Sidebar (collapsible on mobile), Header (tenant selector, alerts, user menu), DashboardLayout wrapper</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Common</strong></td>
+                            <td>StatusBadge, DataTable (sortable, paginated), LoadingSpinner, Modal dialogs</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Supervisor</strong></td>
+                            <td>LiveCallCard, TranscriptPanel, SentimentGauge (circular), LatencyIndicator (sparkline), SupervisorControls</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Analytics</strong></td>
+                            <td>MetricCard (compact + large), CallVolumeChart (recharts), TierDistributionChart (pie), SentimentTrendChart (area)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Technologies</h3>
+
+                <ul>
+                    <li><strong>TypeScript 5:</strong> Strict mode, zero `any` types</li>
+                    <li><strong>React 19 + Next.js 15:</strong> App Router, SSR</li>
+                    <li><strong>TanStack React Query 5:</strong> Server state management</li>
+                    <li><strong>Zustand 5:</strong> Client state (supervisor store)</li>
+                    <li><strong>Tailwind CSS 4:</strong> Utility-first styling</li>
+                    <li><strong>recharts 2.13:</strong> Data visualization</li>
+                    <li><strong>lucide-react 0.460:</strong> Icon library</li>
+                    <li><strong>date-fns 4.1:</strong> Date utilities</li>
+                </ul>
+            </section>
+
+            <!-- Development Guide Section -->
+            <section id="development" class="section">
+                <h2>Development Guide</h2>
+
+                <h3>Prerequisites</h3>
+
+                <ul>
+                    <li>Docker & Docker Compose</li>
+                    <li>Python 3.12 (voice pipeline)</li>
+                    <li>Go 1.23 (control plane)</li>
+                    <li>Node.js 20+ (dashboard)</li>
+                    <li>Make (for Makefile commands)</li>
+                </ul>
+
+                <h3>Quick Start</h3>
+
+                <pre>
+# 1. Clone repository
+git clone https://github.com/vaya-voice/vaya.git
+cd vaya
+
+# 2. Start infrastructure services
+make docker-up
+
+# 3. Run database migrations
+make migrate
+
+# 4. (Optional) Seed test data
+make seed
+
+# 5. Start all services
+make dev
+
+# Or start individual services:
+make dev-voice           # Voice Pipeline (port 8100)
+make dev-control         # Control Plane (port 8202)
+make dev-dashboard       # React Dashboard (port 3000)
+
+# 6. Open dashboard
+open http://localhost:3000
+                </pre>
+
+                <h3>Makefile Commands</h3>
+
+                <h4>Infrastructure</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>make docker-up</code></td>
+                            <td>Start all Docker services (PostgreSQL, Redis, MinIO, etc.)</td>
+                        </tr>
+                        <tr>
+                            <td><code>make docker-down</code></td>
+                            <td>Stop Docker services</td>
+                        </tr>
+                        <tr>
+                            <td><code>make docker-clean</code></td>
+                            <td>Remove all volumes (fresh start)</td>
+                        </tr>
+                        <tr>
+                            <td><code>make migrate</code></td>
+                            <td>Run pending database migrations</td>
+                        </tr>
+                        <tr>
+                            <td><code>make migrate-down</code></td>
+                            <td>Rollback last migration</td>
+                        </tr>
+                        <tr>
+                            <td><code>make seed</code></td>
+                            <td>Seed test data into PostgreSQL</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Services</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>make dev</code></td>
+                            <td>Start all services concurrently (voice, control, dashboard)</td>
+                        </tr>
+                        <tr>
+                            <td><code>make dev-voice</code></td>
+                            <td>Start voice pipeline (Python/Pipecat)</td>
+                        </tr>
+                        <tr>
+                            <td><code>make dev-control</code></td>
+                            <td>Start control plane (Go/Gin)</td>
+                        </tr>
+                        <tr>
+                            <td><code>make dev-dashboard</code></td>
+                            <td>Start React dashboard (Next.js)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Testing & Quality</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>make test</code></td>
+                            <td>Run all tests (unit, integration, e2e)</td>
+                        </tr>
+                        <tr>
+                            <td><code>make test-unit</code></td>
+                            <td>Unit tests only</td>
+                        </tr>
+                        <tr>
+                            <td><code>make test-integration</code></td>
+                            <td>Integration tests only</td>
+                        </tr>
+                        <tr>
+                            <td><code>make test-e2e</code></td>
+                            <td>End-to-end tests</td>
+                        </tr>
+                        <tr>
+                            <td><code>make test-coverage</code></td>
+                            <td>Coverage report → coverage.html</td>
+                        </tr>
+                        <tr>
+                            <td><code>make lint</code></td>
+                            <td>Run linters (golangci-lint, eslint)</td>
+                        </tr>
+                        <tr>
+                            <td><code>make fmt</code></td>
+                            <td>Format code (gofmt, prettier, goimports)</td>
+                        </tr>
+                        <tr>
+                            <td><code>make typecheck</code></td>
+                            <td>TypeScript type checking (tsc --noEmit)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Tools</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>make psql</code></td>
+                            <td>Open psql shell to vaya database</td>
+                        </tr>
+                        <tr>
+                            <td><code>make redis-cli</code></td>
+                            <td>Open redis-cli shell</td>
+                        </tr>
+                        <tr>
+                            <td><code>make vault-unseal</code></td>
+                            <td>Unseal Vault in dev mode</td>
+                        </tr>
+                        <tr>
+                            <td><code>make temporal-ui</code></td>
+                            <td>Open Temporal UI (localhost:8233)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Shell Aliases for Quick Development</h3>
+
+                <p>Add these to your <code>.bashrc</code> or <code>.zshrc</code>:</p>
+
+                <pre>
+alias vaya-up='cd /path/to/vaya && make docker-up && make migrate && make seed'
+alias vaya-down='cd /path/to/vaya && make docker-down'
+alias vaya-status='docker compose ps'
+alias vaya-logs='docker compose logs -f'
+alias vaya-test='cd /path/to/vaya && make test'
+alias vaya-lint='cd /path/to/vaya && make lint'
+                </pre>
+
+                <h3>Environment Variables</h3>
+
+                <p>Create <code>.env</code> from <code>.env.example</code>:</p>
+
+                <pre>
+# Database
+DATABASE_URL=postgres://vaya:vaya@postgres:5432/vaya
+POSTGRES_USER=vaya
+POSTGRES_PASSWORD=vaya
+
+# Redis
+REDIS_URL=redis://redis:6379
+
+# MinIO
+MINIO_ROOT_USER=minioadmin
+MINIO_ROOT_PASSWORD=minioadmin
+MINIO_ENDPOINT=http://minio:9000
+
+# Vault
+VAULT_ADDR=http://vault:8201
+VAULT_TOKEN=dev-token
+
+# LLM API Keys
+OPENAI_API_KEY=sk-...
+ANTHROPIC_API_KEY=sk-ant-...
+SARVAM_API_KEY=...
+
+# STT/TTS Providers
+DEEPGRAM_API_KEY=...
+SARVAM_STT_KEY=...
+AZURE_SPEECH_KEY=...
+
+# Telephony
+TWILIO_ACCOUNT_SID=...
+TWILIO_AUTH_TOKEN=...
+EXOTEL_SID=...
+EXOTEL_TOKEN=...
+                </pre>
+
+                <h3>Development Workflow</h3>
+
+                <ol>
+                    <li>Create feature branch: <code>git checkout -b feature/my-feature</code></li>
+                    <li>Make changes and test locally</li>
+                    <li>Run <code>make lint</code> and <code>make fmt</code></li>
+                    <li>Run <code>make test</code> to ensure all tests pass</li>
+                    <li>Commit with clear message: <code>git commit -m "Add voice pipeline barge-in support"</code></li>
+                    <li>Push and create Pull Request</li>
+                </ol>
+
+                <h3>Debugging</h3>
+
+                <p><strong>Voice Pipeline:</strong> Check logs with <code>make docker-compose logs voice-pipeline</code></p>
+                <p><strong>Control Plane:</strong> Check logs with <code>make docker-compose logs control-plane</code></p>
+                <p><strong>Dashboard:</strong> Open browser DevTools (F12)</p>
+                <p><strong>Database:</strong> Use <code>make psql</code> to inspect data directly</p>
+                <p><strong>Distributed Tracing:</strong> Open Jaeger at <code>http://localhost:16686</code></p>
+            </section>
+
+            <!-- Call State Machine Section -->
+            <section id="booking-state" class="section">
+                <h2>Call State Machine</h2>
+
+                <p>
+                    All voice calls follow a strict state machine to track lifecycle from incoming ring to completion.
+                    States represent discrete stages with defined transitions.
+                </p>
+
+                <h3>State Diagram</h3>
+
+                <div class="diagram">
+RINGING
+    ↓ (caller answered)
+CONNECTED
+    ↓ (greeting played, listening for input)
+IN_PROGRESS
+    ├─ (supervisor joins monitoring)
+    │   ↓
+    │ SUPERVISED
+    │   ├─ (supervisor whispers/coaches)
+    │   │   ↓ (AI continues)
+    │   │ IN_PROGRESS
+    │   │
+    │   ├─ (supervisor takes over)
+    │   │   ↓
+    │   │ TRANSFERRED (supervisor now handles)
+    │   │   │
+    │   │   ├─ (call completes)
+    │   │   │   ↓
+    │   │   │ COMPLETED
+    │   │   │
+    │   │   └─ (call fails)
+    │   │       ↓
+    │   │     FAILED
+    │   │
+    │   └─ (supervisor releases control)
+    │       ↓
+    │     IN_PROGRESS (back to AI)
+    │
+    ├─ (AI resolves successfully)
+    │   ↓
+    │ COMPLETED
+    │
+    ├─ (AI unable to resolve, escalates)
+    │   ↓
+    │ TRANSFERRED (to human)
+    │
+    ├─ (system error)
+    │   ↓
+    │ FAILED
+    │
+    └─ (caller hangs up)
+        ↓
+      ABANDONED
+                </div>
+
+                <h3>State Definitions</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>State</th>
+                            <th>Description</th>
+                            <th>Transitions To</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>RINGING</strong></td>
+                            <td>Incoming call received, no answer yet</td>
+                            <td>CONNECTED, ABANDONED</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CONNECTED</strong></td>
+                            <td>Caller answered, greeting playing</td>
+                            <td>IN_PROGRESS, ABANDONED</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IN_PROGRESS</strong></td>
+                            <td>AI agent actively handling call</td>
+                            <td>SUPERVISED, TRANSFERRED, COMPLETED, FAILED, ABANDONED</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SUPERVISED</strong></td>
+                            <td>Supervisor is monitoring and may intervene</td>
+                            <td>IN_PROGRESS (release control), TRANSFERRED, COMPLETED, FAILED, ABANDONED</td>
+                        </tr>
+                        <tr>
+                            <td><strong>TRANSFERRED</strong></td>
+                            <td>Call transferred to human or supervisor taking over</td>
+                            <td>COMPLETED, FAILED, ABANDONED</td>
+                        </tr>
+                        <tr>
+                            <td><strong>COMPLETED</strong></td>
+                            <td>Call successfully handled and ended normally</td>
+                            <td>(terminal state)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>FAILED</strong></td>
+                            <td>System error or technical failure</td>
+                            <td>(terminal state)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ABANDONED</strong></td>
+                            <td>Caller disconnected before completion</td>
+                            <td>(terminal state)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Supervisor Intervention Flow</h3>
+
+                <ul>
+                    <li><strong>Listen:</strong> Supervisor joins (state → SUPERVISED) but does not interrupt AI</li>
+                    <li><strong>Whisper:</strong> Send message to AI agent (state remains IN_PROGRESS or SUPERVISED)</li>
+                    <li><strong>Pause:</strong> Freeze AI processing, supervisor takes hold (state → SUPERVISED, AI muted)</li>
+                    <li><strong>Takeover:</strong> Supervisor fully replaces AI (state → TRANSFERRED, supervisor now speaks to caller)</li>
+                    <li><strong>Release:</strong> Return control to AI (state → IN_PROGRESS from SUPERVISED)</li>
+                </ul>
+
+                <h3>Metrics Tracked Per Call</h3>
+
+                <ul>
+                    <li><strong>Duration:</strong> Total time from CONNECTED to terminal state</li>
+                    <li><strong>Latency:</strong> P50 and P95 measurements (LLM response time)</li>
+                    <li><strong>Barge-in Count:</strong> How many times caller interrupted</li>
+                    <li><strong>Filler Count:</strong> How many filler phrases played (latency masking)</li>
+                    <li><strong>LLM Tier Used:</strong> Which tier handled the call</li>
+                    <li><strong>Sentiment:</strong> Overall sentiment score and label</li>
+                    <li><strong>Containment:</strong> Was call fully resolved (contained) or transferred?</li>
+                </ul>
+            </section>
+
+            <!-- Footer -->
+            <footer>
+                <p>
+                    Vaya Technical Documentation | Last Updated: April 5, 2026<br>
+                    <strong>Enterprise AI Voice Operations Platform for Hospitals, Hotels & Restaurants</strong>
+                </p>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">
+                    For support and questions, contact the Vaya team at support@vaya-voice.com
+                </p>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
